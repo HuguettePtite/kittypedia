@@ -1,0 +1,576 @@
+body {
+    color: #eaecf0;
+    font-family: "Patrick Hand", cursive;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+
+/* EFECTO DE UNIVERSO */
+.fondo-universo {
+    background-color: #000020;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+}
+
+.fondo-universo::before,
+.fondo-universo::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 0%;
+    background: transparent;
+}
+
+/* Capa 1: Estrellas pequeñas y densas */
+.fondo-universo::before {
+    box-shadow: 
+        -100px -100px 1px 1px #fff, 
+        150px 200px 1px 1px #fff,
+        /* ... puedes añadir más aquí */
+        500px 600px 1px 1px #fff,
+        800px 900px 1px 1px #fff,
+        1000px 200px 1px 1px #fff;
+    animation: brillo 2s infinite alternate;
+}
+
+/* Capa 2: Estrellas más grandes y brillantes */
+.fondo-universo::after {
+    box-shadow: 
+        200px 50px 2px 2px rgba(255, 255, 255, 0.8),
+        700px 400px 2px 2px rgba(255, 255, 255, 0.8),
+        /* ... y más aquí */
+        300px 800px 2px 2px rgba(255, 255, 255, 0.8);
+    animation: brillo 2.5s infinite alternate;
+}
+
+@keyframes brillo {
+    from {
+        opacity: 0.5;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+.central-text-logo {
+    position: relative;
+    width: 270px; /* Ancho de tu contenedor */
+    height: auto; /* tamaño flexible */
+    margin: 0 auto;
+    text-align: center;
+    padding-bottom: 40px;
+}
+.central-text-logo img {
+    position: absolute;
+    top: 300px;
+    left: 140px;
+    transform: translate(-50%, -50%);
+    width: 200px; /* Tamaño del globo */
+}
+.text-logo {
+    display: inline-block;
+    vertical-align: bottom;
+    font-style: normal;
+    font-size: 1em;
+    font-weight: 400;
+    line-height: 2rem; /* Reduce el espacio entre las líneas de texto */
+    margin: 1.2rem 0;
+}
+.text-logo span {
+    font-size: 2.5rem;
+}
+.text-logo strong {
+    font-size: 1.5em;
+    display: block;
+    font-weight: 400;
+    color: #c6b0e0;
+    margin-bottom: 5px;
+}
+
+/* tarjetas de categorias */
+/*sto es como una familia que le gusta agrandar el nido, 
+en vez de volar el hijo se queda en casa y en si el que manda es el abuelo*/
+.central-featured {
+    position: relative; /*padre y abuelo patriarca relativo*/
+    width: 100%;
+    height: 260px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem;
+    text-align: center;
+    vertical-align: middle;
+}
+.cat-card {
+    position: absolute; /*hijo absolutamente obediente al padre relativo😅 */
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    border-radius: 5px;
+    color: #fff;
+    padding: 4px;
+    transition: background-color 0.3s ease;
+}
+.cat-card img {
+    position: absolute; /*nieto que debe obedecer al abuelo, no solo al padre*/
+    top: -20px; /* Sube la imagen 20px por encima de la tarjeta */
+    left: 50%; /* Mueve la imagen al centro horizontal */
+    transform: translateX(-50%); /* Centra la imagen perfectamente */
+    width: 60px; /* Ajusta el tamaño de la imagen */
+    height: auto;
+    /* Un pequeño filtro */
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+    transition: transform 0.3s ease;
+}
+.cat-card small {
+    font-size: .8rem;
+    color: #ccc;
+}
+.cat-card strong {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+/* ocultar letrero */
+.cat-card strong,
+.cat-card small {
+    position: absolute; /* Saca el texto del flujo normal del documento */
+    bottom: 10px; /* Coloca el letrero en la parte inferior */
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0; /* letrero transparente */
+    visibility: hidden; /* No se puede interactuar con él */
+    transition: opacity 0.3s ease, visibility 0.3s ease; /* Transición suave */
+    width: 100%;
+    text-align: center;
+}
+.cat-card:hover {
+    background-color: #3a3a3a;
+}
+/* Efecto al pasar el cursor (HOVER) */
+.cat-card:hover strong,
+.cat-card:hover small {
+    opacity: 1; /* Muestra el letrero */
+    visibility: visible;
+}
+.cat-card:hover img {
+    transform: translateX(-50%) translateY(-20px) scale(1.1); /* Efecto de flotar la imagen */
+}
+
+.card-hygiene {
+    top: 0;
+    right: 55%;
+}
+.card-health {
+    top: 0;
+    left: 55%;
+}
+.card-feeding {
+    top: 15%;
+    right: 63%;
+}
+.card-communication {
+    top: 15%;
+    left: 63%;
+}
+.card-breeds {
+    top:40%;
+    right: 70%;
+}
+.card-hobbies {
+    top: 40%;
+    left: 70%;
+}
+.card-history {
+    top: 66%;
+    right: 63%;
+}
+.card-culture {
+    top: 66%;
+    left: 63%;
+}
+.card-tales-and-legends {
+    top: 88%;
+    right: 55%;
+}
+.card-adoption {
+    top: 88%;
+    left: 55%;
+}
+
+/* Buscador */
+.search-container {
+    float: none;
+    max-width: 95%;
+    width: 540px;
+    margin: .4rem auto .4rem; /*lo lleva al centro*/
+    text-align: center;
+    vertical-align: middle;
+}
+/* Estilos del formulario y el fieldset */
+form, fieldset {
+    display: block;
+    margin-top: 0em;
+    padding: .4rem 0 .4rem;
+    border: 0;
+}
+fieldset {
+    display: flex;
+    align-items: center;
+}
+
+/* Input y select */
+.search-input-wrapper {
+    display: flex;
+    width: 100%;
+    line-height: normal;
+    color: inherit;
+    font: inherit;
+    margin: 0;
+}  
+.screen-reader-text {
+    display: block;
+    position: absolute !important;
+    clip: rect(1px, 1px, 1px, 1px);
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    border: 0;
+    padding: 0;
+    overflow: hidden;
+}
+#searchInput {
+    width: 100%;
+    height: 4.4rem;
+    background-color: transparent;
+    border: 1px solid #ccc; /* Borde simplificado */
+    border-right: 0; /* Elimina el borde derecho para que se conecte con el select */
+    border-radius: 10px 0 0 10px; /* Bordes redondeados solo a la izquierda */
+    padding: .8rem 1.2rem;
+    font-size: 1.6rem;
+    transition: all .1s ease; /*transicion al pasar el cursos*/
+    color: white;
+}
+#selectLanguage {
+    height: 4.4rem;
+    border: 1px solid #ccc;
+    border-left: 0;
+    background-color: #20203d;
+    color: white; /* Un color de texto para que se vea */
+}
+.search-button {
+    height: 4.4rem;
+    border: 1px solid #0e1c39;
+    border-radius: 0 10px 10px 0;
+    background-color: #0e1c39;
+    color: white;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+/* Leer en tu idioma */
+.language-section {
+    max-width: 95%; 
+    width: 700px;
+    margin: 2rem auto; /* Centra el contenedor */
+    text-align: center;
+}
+.expand-button {
+    background-color: transparent;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    color: #ccc;
+    cursor: pointer;
+}
+.language-content {
+    display: none;
+}
+.language-content.visible {
+    display: block;
+}
+
+/*// JS Selecciona el botón y el contenedor de la lista
+const expandButton = document.querySelector('.expand-button');
+const languageContent = document.querySelector('.language-content');
+
+// Añadir un 'event listener' para cuando el botón sea clickeado
+expandButton.addEventListener('click', () => {
+    // Alterna la clase 'visible' para mostrar u ocultar la lista
+    languageContent.classList.toggle('visible');
+});*/
+
+/* Encabezado del botón */
+.language-header {
+    display: flex;
+    justify-content: center; /* Centra el botón horizontalmente */
+    margin-bottom: 1rem;
+}
+.language-list {
+    list-style: none; /* Elimina las viñetas de la lista */
+    padding: 0;
+    margin: 0;
+    display: grid; /* Convierte la lista en un grid */
+    grid-template-columns: repeat(3, 1fr); /* Crea 3 columnas de igual tamaño */
+    gap: 1.5rem; /* Espacio entre las columnas */
+    text-align: left;
+}
+.language-list li a {
+    color: #0066cc; /* Color azul para los enlaces */
+    text-decoration: none; /* Elimina el subrayado */
+    font-size: 1.2rem;
+}
+
+/*footer*/
+footer {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: auto auto;
+    gap: 2rem;
+    padding: 1px;
+    background-color: #0f1025;
+    color: #ccc;
+}
+.footer-content {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    justify-content: space-around; /* Distribuye el espacio entre las secciones */
+    flex-wrap: wrap; /* Permite que las secciones se ajusten a pantallas más pequeñas */
+    padding: 2rem 0;
+}
+.footer-section {
+    display: flex; /* Usamos flex para las listas */
+    flex-direction: column; /* Organiza los elementos en una columna */
+    margin: 1rem;
+}
+.footer-section li {
+    list-style: none;
+    border-radius: 5px;
+    color: #fff;
+    padding: 8px 0;
+    transition: background-color 0.3s ease;
+}
+.footer-section ul li img {
+    border-radius: 5%;
+    top: -20px; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    width: 90px; 
+    height: auto;
+    /* Un pequeño filtro */
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+    transition: transform 0.3s ease;
+    padding: 10px;
+}
+/*ocultar el letrero*/
+.footer-section a {
+    position: relative; /*Padre de strong*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+}
+.footer-section strong {
+    position: absolute; /*hijo de a*/
+    bottom: 150px; 
+    align-content: center;
+    transform: translateX(-50%);
+    opacity: 0;
+    visibility: hidden; 
+    transition: opacity 0.3s ease, visibility 0.3s ease; 
+    width: 100%;
+    text-align: center;
+}
+/* Efecto al pasar el cursor (HOVER) */
+.footer-section a:hover strong{    
+    opacity: 1; /* Muestra el letrero */
+    visibility: visible;
+}
+.footer-section a:hover img {
+    transform: translateX(-50%) translateY(-20px) scale(1.1); /* Efecto de flotar la imagen */
+}
+
+/*baja la app*/
+.app-download-section {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+/*support wikipedia*/
+.fundacion-logo {
+    width: 40px;  
+    border-radius: 20px; 
+}
+.app-info {
+    margin-bottom: 1rem;
+    background-color: #0f1025;
+    border: 1px solid transparent;
+    border-radius: 5px;
+}
+.app-logo {
+    width: 40px;
+    border-radius: 50%;
+}
+.googleplay-button, .appstore-button {
+    max-width: 150px; /* Tamaño máximo para los botones */
+    height: auto;  
+    width: 140px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 40px;
+    padding: 10px;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+    transition: transform 0.3s ease;
+}
+.googleplay-button:hover, 
+.appstore-button:hover {
+    transform: translateX(5%) translateY(-20px) scale(1.1); /* Efecto de flotar la imagen */
+}
+
+/*marca registrada e info*/
+.footer-bottom {
+    grid-column: 1 / span 2;
+    grid-row: 2;
+    display: flex;
+    justify-content: space-between; /* Alinea los elementos en extremos opuestos */
+    align-items: center;
+    width: 100%;
+    padding: 1rem;
+    flex-direction: column; /* Apila los elementos verticalmente */
+}
+.footer-info-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Alinea los elementos del grupo al centro */    
+    width: 500px; /* Ejemplo de ancho, ajusta según el contenido */
+    margin: 0 auto; /* Centra el elemento con un ancho fijo */
+}
+.footer-links {
+    display: flex;
+    gap: 1rem;
+}
+.footer-bottom hr {
+    width: 1000%; /* La línea ocupa todo el ancho de su contenedor */
+    height: 3px; /* El grosor de la línea */
+    background-color: #333; /* Un color más claro para que se vea */
+    border: none; /* Elimina el borde por defecto */
+    margin: 1.5rem 0; /* Espacio arriba y abajo de la línea */
+}
+footer a {
+    color: #0066cc;
+    text-decoration: none;
+}
+footer a:hover {
+    text-decoration: underline;
+}
+footer h4, footer p {
+    color: #ccc;
+}
+
+/*RESPONSIVE*/
+@media (max-width: 768px) {
+  /* Contenedor principal para organizar las secciones */
+  main {
+    display: block;
+    padding: 1rem;
+  }
+
+  /* Sección del logo y texto (central-text-logo) */
+  .central-text-logo {
+    display: inline;
+    text-align: center;
+    margin: 0;
+    padding-bottom: 0;
+  }
+  .central-text-logo img {
+    position: static; 
+    width: 25%;
+    transform: none; 
+    top: auto;
+    left: auto;
+  }
+  .central-text-logo h1 {
+    font-size: 1rem;
+  }
+
+  /* Sección de tarjetas de categorías (central-featured) */
+  .central-featured {
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr); 
+    grid-auto-rows: min-content;
+    gap: 1rem; 
+    height: auto;
+    max-width: 100%;
+    position: static;
+  }
+  .cat-card {
+    position: static; 
+    width: auto;
+    margin: 0;
+    flex-direction: column; 
+    align-items: center;
+    text-align: center;
+  }
+  .cat-card img {
+    position: static; 
+    width: 60px;
+    height: auto;
+    transform: none;
+    margin-bottom: 0.5rem;
+  }
+  .cat-card strong,
+  .cat-card small {
+    position: static;
+    opacity: 1; 
+    visibility: visible;
+    transform: none;
+  }
+  .cat-card:hover {
+    background-color: transparent; 
+  }
+  .cat-card:hover img,
+  .cat-card:hover strong,
+  .cat-card:hover small {
+    transform: none; 
+  }
+
+  /* Buscador */
+  .search-container {
+    max-width: 100%;
+    padding: 0 1rem;
+    width: auto;
+  }
+  #searchInput, #selectLanguage, .search-button {
+    height: 4rem;
+    font-size: 1rem;
+  }
+
+  /* Pie de página */
+  footer {
+    display: block;
+    text-align: center;
+  }
+   
+  .footer-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    align-items: center;
+    padding: 40px;
+  }
+  .footer-info-group {
+    width: 400px;
+  }
+}
